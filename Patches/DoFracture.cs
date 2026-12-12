@@ -1,4 +1,4 @@
-﻿using SPT.Reflection.Patching;
+﻿using SPTushonka.Reflection.Patching;
 using EFT.HealthSystem;
 using HarmonyLib;
 using System;
@@ -11,16 +11,17 @@ namespace Deminvincibility.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(ActiveHealthController), nameof(ActiveHealthController.DoFracture));
+            return AccessTools.Method(typeof(ActiveHealthController),
+                nameof(ActiveHealthController.DoFracture), new[] { typeof(EBodyPart) });
         }
 
         [PatchPrefix]
-        private static bool Prefix(ActiveHealthController __instance, EBodyPart bodyPart, Player ___Player)
+        private static bool Prefix(ActiveHealthController __instance, EBodyPart bodyPart)
         {
             try
             {
-                // Target is not our player - don't do anything
-                if (___Player == null || !___Player.IsYourPlayer && ___Player.IsAI)
+                var player = __instance.Player;
+                if (player == null || !player.IsYourPlayer)
                 {
                     return true;
                 }
@@ -31,7 +32,7 @@ namespace Deminvincibility.Patches
                     return false;
                 }
 
-                // If Keep1Health is enabled, but MedicineBool is disabled, then we only protect the head and chest
+                // With side-effect removal disabled, protect only the head and chest.
                 if (!DeminvicibilityPlugin.MedicineBool.Value)
                 {
                     // If it's not Head or Chest, then run the original method. Otherwise, skip it

@@ -1,12 +1,13 @@
 ﻿using BepInEx;
 using BepInEx.Configuration;
+using BepInEx.Unity.IL2CPP;
 using Deminvincibility.Model;
 using Deminvincibility.Patches;
 
 namespace Deminvincibility
 {
     [BepInPlugin("com.hazelify.deminvincibility", "Deminvincibility", "2.2.0")]
-    public class DeminvicibilityPlugin : BaseUnityPlugin
+    public class DeminvicibilityPlugin : BasePlugin
     {
         // private static string credits = "Thanks Props <3 Ily https://github.com/dvize/DadGamerMode";
 
@@ -20,7 +21,7 @@ namespace Deminvincibility
         public static ConfigEntry<bool> SecondChanceEffectRemoval { get; private set; }
         public static ConfigEntry<SecondChanceRestoreEnum> SecondChanceHealthRestoreAmount { get; private set; }
 
-        private void Awake()
+        public override void Load()
         {
             InitConfig();
             ApplyPatches();

@@ -2,7 +2,7 @@
 using EFT.Ballistics;
 using EFT.HealthSystem;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System;
 using System.Reflection;
 
@@ -23,29 +23,29 @@ namespace Deminvincibility.Patches
 
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(ActiveHealthController), nameof(ActiveHealthController.ApplyDamage));
+            return AccessTools.Method(typeof(ActiveHealthController),
+                nameof(ActiveHealthController.ApplyDamage), new[] { typeof(EBodyPart), typeof(float), typeof(DamageInfo) });
         }
-        
+
         [PatchPrefix]
-        private static bool Prefix(ActiveHealthController __instance, Player ___Player, ref float damage, EBodyPart bodyPart, DamageInfo damageInfo)
+        private static bool Prefix(ActiveHealthController __instance, EBodyPart bodyPart, ref float damage)
         {
             try
             {
-                // Target is not our player - don't do anything
-                if (___Player == null || !___Player.IsYourPlayer && ___Player.IsAI)
+                var player = __instance.Player;
+                if (player == null || !player.IsYourPlayer)
                 {
                     return true;
                 }
 
-                var healthController = ___Player.ActiveHealthController;
-                var currentHealth = healthController.GetBodyPartHealth(bodyPart, false);
+                var currentHealth = __instance.GetBodyPartHealth(bodyPart, false);
 
                 // Remove negative health effects
                 if (DeminvicibilityPlugin.MedicineBool.Value)
                 {
                     foreach (EBodyPart bPart in bodyParts)
                     {
-                        healthController.RemoveNegativeEffects(bPart);
+                        __instance.RemoveNegativeEffects(bPart);
                     }
                 }
 

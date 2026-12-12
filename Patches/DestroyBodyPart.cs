@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Reflection;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using EFT;
 using EFT.HealthSystem;
 using HarmonyLib;
@@ -11,16 +11,17 @@ namespace Deminvincibility.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(ActiveHealthController), nameof(ActiveHealthController.DestroyBodyPart));
+            return AccessTools.Method(typeof(ActiveHealthController),
+                nameof(ActiveHealthController.DestroyBodyPart), new[] { typeof(EBodyPart), typeof(EDamageType) });
         }
 
         [PatchPrefix]
-        private static bool Prefix(ActiveHealthController __instance, Player ___Player, EBodyPart bodyPart, EDamageType damageType)
+        private static bool Prefix(ActiveHealthController __instance, EBodyPart bodyPart)
         {
             try
             {
-                // Target is not our player - don't do anything
-                if (___Player == null || !___Player.IsYourPlayer && ___Player.IsAI)
+                var player = __instance.Player;
+                if (player == null || !player.IsYourPlayer)
                 {
                     return true;
                 }

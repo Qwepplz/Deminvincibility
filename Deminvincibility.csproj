@@ -1,92 +1,63 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>Deminvincibility</AssemblyName>
     <Description>Deminvincibility</Description>
     <Version>1.0.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
+    <EftRoot Condition="'$(EftRoot)' == ''">C:\EFT</EftRoot>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
-    <PackageReference Include="BepInEx.Core" Version="5.*" />
-    <PackageReference Include="BepInEx.PluginInfoProps" Version="1.*" />
-    <PackageReference Include="UnityEngine.Modules" Version="5.6.0" IncludeAssets="compile" />
-  </ItemGroup>
-  
-  <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all" />
-  </ItemGroup>
-  
-  <ItemGroup>
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(EftRoot)\BepInEx\core\BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(EftRoot)\BepInEx\core\BepInEx.Unity.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="0Harmony">
-      <HintPath>D:\SPT Iterations\Assemblies 4.0\Core\0Harmony.dll</HintPath>
+      <HintPath>$(EftRoot)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(EftRoot)\BepInEx\core\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(EftRoot)\BepInEx\interop\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="BepInEx">
-      <HintPath>D:\SPT Iterations\Assemblies 4.0\Core\BepInEx.dll</HintPath>
+    <Reference Include="PlayerEnums">
+      <HintPath>$(EftRoot)\BepInEx\interop\PlayerEnums.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="bsg.console.core">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\bsg.console.core.dll</HintPath>
-    </Reference>
-    <Reference Include="Comfort">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\Comfort.dll</HintPath>
-    </Reference>
-    <Reference Include="Comfort.Unity">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\Comfort.Unity.dll</HintPath>
-    </Reference>
-    <Reference Include="ConfigurationManager">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\spt\ConfigurationManager\ConfigurationManager.dll</HintPath>
-    </Reference>
-    <Reference Include="Sirenix.Serialization">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\Sirenix.Serialization.dll</HintPath>
-    </Reference>
-    <Reference Include="spt-common">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\spt\spt-common.dll</HintPath>
-    </Reference>
-    <Reference Include="spt-core">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\spt\spt-core.dll</HintPath>
-    </Reference>
-    <Reference Include="spt-custom">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\spt\spt-custom.dll</HintPath>
-    </Reference>
-    <Reference Include="spt-debugging">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\spt\spt-debugging.dll</HintPath>
-    </Reference>
-    <Reference Include="spt-reflection">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\spt\spt-reflection.dll</HintPath>
-    </Reference>
-    <Reference Include="spt-singleplayer">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\spt\spt-singleplayer.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.TextMeshPro">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\Unity.TextMeshPro.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>D:\SPT Iterations\Assemblies 4.0\UnityEngine.dll</HintPath>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(EftRoot)\BepInEx\interop\Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(EftRoot)\BepInEx\interop\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="UnityEngine.IMGUIModule">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\UnityEngine.IMGUIModule.dll</HintPath>
+    <Reference Include="Sirenix.Serialization">
+      <HintPath>$(EftRoot)\BepInEx\interop\Sirenix.Serialization.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="UnityEngine.InputLegacyModule">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\UnityEngine.InputLegacyModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\UnityEngine.TextRenderingModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-      <HintPath>D:\SPT Iterations\Assemblines 4.1.3\UnityEngine.UI.dll</HintPath>
+    <Reference Include="SPTushonka.Reflection">
+      <HintPath>$(EftRoot)\BepInEx\plugins\sptushonka\SPTushonka.Reflection.dll</HintPath>
+      <Private>false</Private>
     </Reference>
   </ItemGroup>
-  
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="xcopy /y /f &quot;$(TargetPath)&quot; &quot;$(ProjectDir)Build\BepInEx\plugins\&quot;" />
+
+  <ItemGroup>
+    <Compile Remove="Patches/ChangeHealth.cs;Patches/DoBleed.cs;VersionChecker/TarkovVersion.cs" />
+  </ItemGroup>
+
+  <Target Name="CopyPlugin" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ProjectDir)Build\BepInEx\plugins\" />
   </Target>
 </Project>
